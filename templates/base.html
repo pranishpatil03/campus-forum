@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Campus Forum{% endblock %} | Campus Forum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="site-header"><nav class="nav wrap">
+  <a class="brand" href="{% url 'home' %}"><span class="brand-mark">C</span> Campus<span>Forum</span></a>
+  <div class="nav-links"><a href="{% url 'home' %}">Home</a><a href="{% url 'workshop_list' %}">Workshops</a>
+  {% if user.is_authenticated %}<a href="{% url 'proposal_create' %}">Propose an event</a><a href="{% url 'workshop_create' %}">Create workshop</a>{% endif %}</div>
+  <div class="nav-actions">
+  {% if user.is_authenticated %}<a class="nav-user" href="{% url 'profile' %}">Hi, {{ user.first_name|default:user.username }}</a>
+  <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn-outline btn-small" type="submit">Log out</button></form>
+  {% else %}<a class="nav-login" href="{% url 'login' %}">Log in</a><a class="btn btn-primary btn-small" href="{% url 'signup' %}">Get started</a>{% endif %}
+  </div>
+</nav></header>
+<main>{% if messages %}<div class="wrap messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+{% block content %}{% endblock %}</main>
+<footer class="footer"><div class="wrap footer-inner"><a class="brand" href="{% url 'home' %}"><span class="brand-mark">C</span> Campus<span>Forum</span></a><p>Ideas meet opportunity. Built for the campus community.</p><span>© 2026 Campus Forum</span></div></footer>
+</body></html>

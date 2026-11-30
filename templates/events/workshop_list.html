@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}The workshop programme{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="wrap"><span class="eyebrow">CAMPUSCONNECT &nbsp; / &nbsp; 01—THE PROGRAMME</span><h1>Find your next<br><em>rabbit hole.</em></h1><p>Good questions, generous speakers and practical sessions. Find the one that gets you started.</p></div></section>
+<section class="section wrap">
+  <div class="section-heading"><div><span class="eyebrow">THE UPCOMING LINEUP</span><h2>On the calendar.</h2></div><span class="muted">{{ page_obj.paginator.count }} sessions listed</span></div>
+  <div class="workshop-grid">
+    {% for item in page_obj %}
+    <article class="workshop-card">
+      <div class="card-visual visual-{{ forloop.counter }}">
+        <span class="card-date">{{ item.session_date|date:"M" }}<b>{{ item.session_date|date:"d" }}</b></span>
+        <span class="visual-icon">{% cycle "✳" "⌘" "◈" "△" "✦" %}</span>
+        <span class="visual-caption">DEPARTMENT WORKSHOP / {{ forloop.counter|stringformat:"02d" }}</span>
+      </div>
+      <div class="card-body"><span class="status status-upcoming">● &nbsp; UPCOMING</span><h3><a href="{% url 'workshop_detail' item.pk %}">{{ item.title }}</a></h3><p class="muted">Speaker / {{ item.speaker_name }}</p><div class="card-meta"><span>◷ &nbsp; {{ item.start_time|time:"g:i A" }}</span><span>⌖ &nbsp; {{ item.venue }}</span></div><a class="card-arrow" href="{% url 'workshop_detail' item.pk %}">Read session notes&nbsp; ↗</a></div>
+    </article>
+    {% empty %}<div class="empty-state"><span class="eyebrow">NO SESSIONS YET</span><h3>The next page is yours to write.</h3><p>Check back soon, or submit a proposal for a new workshop.</p><a class="btn btn-primary" href="{% url 'proposal_create' %}">Propose a session ↗</a></div>{% endfor %}
+  </div>
+  {% if page_obj.paginator.num_pages > 1 %}<nav class="pagination" aria-label="Workshop pages">{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">← Previous</a>{% endif %}{% for num in page_obj.paginator.page_range %}<a class="{% if page_obj.number == num %}active{% endif %}" href="?page={{ num }}">{{ num }}</a>{% endfor %}{% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next →</a>{% endif %}</nav>{% endif %}
+</section>{% endblock %}

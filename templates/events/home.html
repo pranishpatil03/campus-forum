@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}A place for ideas to happen{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><i></i> DEPARTMENT OF COMPUTER SCIENCE &nbsp; / &nbsp; OPEN CAMPUS</span>
+      <h1>Curiosity<br>is a <em>practice.</em></h1>
+      <p class="hero-lead">A living calendar of workshops, conversations and hands-on sessions for people who would rather make things happen than just read about them.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{% url 'workshop_list' %}">Browse the programme <span>↗</span></a>
+        <a class="text-link" href="{% url 'proposal_create' %}">Pitch a session&nbsp; ↗</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>{{ workshop_count|stringformat:"02d" }}</strong><span>Listed sessions</span></div>
+        <div><strong>01</strong><span>Curiosity rule</span></div>
+        <div><strong>∞</strong><span>Room to explore</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-label="Campus Forum workshop poster artwork">
+      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+      <div class="art-card card-back"><span class="art-tag">FIELD NOTE / 001</span><div class="art-lines"></div><div class="art-lines short"></div></div>
+      <div class="art-card card-front">
+        <div class="art-top"><span>THE LEARNING SERIES</span><span class="live-dot">● OPEN</span></div>
+        <div class="art-symbol">✳</div><h3>Think.<br>Make.<br><i>Share.</i></h3>
+        <div class="art-bottom"><span>IDEAS IN MOTION / CAMPUS</span><span>↗</span></div>
+      </div>
+      <div class="floating-note">✳ &nbsp; Made for the curious</div>
+    </div>
+  </div>
+</section>
+<section class="section wrap">
+  <div class="section-heading">
+    <div><span class="eyebrow">01 &nbsp; / &nbsp; THE PROGRAMME</span><h2>Worth stepping out for.</h2></div>
+    <a class="text-link" href="{% url 'workshop_list' %}">See the full calendar ↗</a>
+  </div>
+  <div class="workshop-grid">
+    {% for item in featured %}
+    <article class="workshop-card">
+      <div class="card-visual visual-{{ forloop.counter }}">
+        <span class="card-date">{{ item.session_date|date:"M" }}<b>{{ item.session_date|date:"d" }}</b></span>
+        <span class="visual-icon">{% cycle "✳" "⌘" "◈" %}</span>
+        <span class="visual-caption">CAMPUS SESSION / 0{{ forloop.counter }}</span>
+      </div>
+      <div class="card-body">
+        <span class="status status-upcoming">● &nbsp; UPCOMING SESSION</span>
+        <h3><a href="{% url 'workshop_detail' item.pk %}">{{ item.title }}</a></h3>
+        <p class="muted">A session with {{ item.speaker_name }}</p>
+        <div class="card-meta"><span>◷ &nbsp; {{ item.start_time|time:"g:i A" }}</span><span>⌖ &nbsp; {{ item.venue }}</span></div>
+        <a class="card-arrow" href="{% url 'workshop_detail' item.pk %}">Explore session&nbsp; ↗</a>
+      </div>
+    </article>
+    {% empty %}
+    <div class="empty-state"><span class="eyebrow">A NOTE FROM THE TEAM</span><h3>The calendar is waiting for its first idea.</h3><p>There are no upcoming sessions just yet. Sign in to publish a workshop or send the department a proposal.</p><a class="btn btn-primary" href="{% url 'signup' %}">Join the campus network ↗</a></div>
+    {% endfor %}
+  </div>
+</section>
+<section class="cta-band"><div class="wrap cta-inner"><div><span class="eyebrow light">02 &nbsp; / &nbsp; MAKE THE FIRST MOVE</span><h2>Have something<br>worth sharing?</h2></div><a class="btn btn-light" href="{% url 'signup' %}">Bring your idea to campus ↗</a></div></section>
+{% endblock %}
